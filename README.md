@@ -1,2 +1,219 @@
-# universal-ui-us
-Universal UI / Universal User Script (UUI/S) platform.
+
+
+
+# Universal UI / Universal UserScript (UUI/S)
+
+
+
+## Universal UI (UUI)
+
+
+
+### Overview.
+
+Universal UI (UUI) is a project on the theme of "a single UI for everything". Pushed to the extreme.
+
+Fancy Pop-Dark theme, high contrasts and vivid color gradients, modern font look and layout. Square corners, it looks like Metro except tiles are all with colorful subtle gradients.
+
+
+
+### Shape
+
+A 4 panels screen:
+
+- **Project View**, a Collection explorer,
+- **Collection View**, a set of value tiles,
+- **Work Space**, a pair of panels, horizontally or vertically stacked, switchable:
+    - **Editor Panel**,
+    - **Terminal Panel**.
+
+
+
+### Analogies
+
+- Project View:
+    - in an IDE, the project files and folders,
+    - in a mail client, the email folders,
+    - in a file explorer, the folder panel,
+    - in a 2D world (or 3D), it's a set of rooms / boxes, that you can enter, and that can contain other room-boxes.
+- Collection View:
+    - in an IDE, no equivalent (mixed with project view),
+    - in a mail client, the list of emails,
+    - in a file explorer, the main files view,
+    - in a 2D world (or 3D), It's the set of objects present inside the current Collection.
+- Work Space:
+    - in an IDE, the editor and terminal,
+    - in a mail client, the reading or writing zone,
+    - in a file explorer, no equivalent.
+    - in a 2D world (or 3D), a scene editor with the selected object(s).
+
+
+
+### Uniformity
+
+Every split is H/V switchable, and L/R or U/D switchable. So on each of the 3 split lines, there are 2 buttons for this.
+
+Then the screen is:
+
+- **Screen Split**: 
+    - **Navigation Split**:
+        - Project View,
+        - Collection View,
+    - **Action Split**:
+        - Editor Panel,
+        - Terminal Panel.
+
+The Project View is a Collection explorer panel, showing the directed graph of all the Collections in the database. Collections can be selected and manipulated.
+
+The Collection View shows the content of the Collection currently selected in the Project View. It is a configurable and persistent layout panel, showing tiles that can be ordered, filtered, resized, moved, etc. (think masonryjs)
+
+Each Collection corresponds to an editor-terminal workspace session on a script file. The script contains exported values that the tiles typically display and update in realtime.
+
+
+
+### Project View
+
+The project explorer is an evolution of a treeview, from a tree to a graph.
+
+In a typical treeview, below a parent, we can represent all the children. In this explorer, you have all its children below the current node, and all its parents above it. You just click on a parent or a child to make it the new current node. Then you have the typical previous / next / home navigation buttons.
+
+```
+list of parent nodes...
+[ Current Node ]
+list of child nodes...
+
+[prev] [next] [home]
+```
+
+
+
+## Universal UserScript (UUS)
+
+
+
+### Collection-based programming
+
+The paradigm is Collection-based programming.
+
+It's a bit like stack-based programming, but with a data-set instead of a data-stack. Mathematically, a UUS function is a set (a collection) of UUS functions.
+
+UUS comes equiped with:
+- "Literal value" functions (conceptually, "2.5" is a function that returns the float value 2.5),
+- Boolean and math functions,
+- Collection manipulation functions,
+- ...etc.
+
+Because the body of a function is a simple collection, if you want to modify its behavior, all you have to do is add other functions to, or remove from, its body.
+
+The relationship between a collection and its members is not transitive.
+
+A function is a collection of functions, which means that there's no difference between a sum and a filter: in both case, you get a return value.
+
+The thing is, with this paradigm, no matter how many operators you throw in a collection, the result will always be another collection, even if there's only one operator.
+
+Say, for example, that you have [ 4 5 + * ], then the result value would be [9 20] because each operator gathered operands and produced its own result.
+
+It can be seen as a variant of the "quantum multi-state" feeling we have when looking at a bound lvar, and all its possibilities. Same vibe: it's every value, right here, all at once.
+
+
+
+### Wrapping one's head around it
+
+Stack-based languages, like Forth, Factor, or Joy, could be presented like languages where functions "take 1 old stack as input, and return 1 new stack as output".
+
+This thing on the other hand, it would be functions "take 1 old collection as input, and return 1 new collection as output".
+
+Functions are actually stateless, which is why the only way for them to have a meaning, is to modify the environment in which they exist: the collection they become a member of when they are "called".
+
+**Remember:** "function" is my fancy word for "collection", which is my fancy word for "set".
+
+
+
+### First steps
+
+This is an empty collection.
+
+```
+[|]
+```
+
+It has 2 halves:
+- left: the "meta" part of the collection,
+- right: the "data" part containing its members,
+
+Both the meta and data parts of a collections are space-separated values.
+
+```
+[ some meta here | a1 a2 a3 a4 ]
+```
+
+When programming with UUS, you put all your operands and an operator (or two!) in the same bag, you shake, and get a result. 
+
+The initial environment is an empty collection, of course.
+
+```
+[|]
+Ready
+> 1 2 3
+[| 1 2 3 ]
+Ready
+> +
+[| 6 ]
+Ready
+> 10 20
+[| 6 10 20 ]
+Ready
+> 30 + 40 50
+[| 66 40 50 ]
+Ready
+>
+```
+
+For a sum, we don't care which operand is which, but most of the time we need to identify our arguments exactly.
+
+Instead of giving a function its arguments when we call it, we see that the arguments are already in the environment. All we need to do is make them clearly visible.
+
+For example, this wouldn't work:
+
+```
+[|]
+Ready
+> [|draft.md] [|uui-uus.md] rename-file
+```
+
+But this would:
+
+```
+[|]
+Ready
+> [old-name|draft.md] [new-name|uui-uus.md] rename-file
+```
+
+Because now, rename-file is able to pick 2 strings, just as it needs.
+
+How exactly a function decides to select its arguments is entirely up to it.
+
+
+
+```
+```
+
+
+
+```
+```
+
+
+
+```
+```
+
+
+
+
+
+
+
+
+
+
