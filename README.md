@@ -154,7 +154,10 @@ The initial environment is an empty collection, of course.
 ```
 [|]
 Ready
-> 1 2 3
+> 1 2
+[| 1 2 ]
+Ready
+> [| 3 ]
 [| 1 2 3 ]
 Ready
 > +
@@ -191,29 +194,6 @@ Ready
 
 Because now, rename-file is able to pick 2 strings, just as it needs.
 
-How exactly a function decides to select its arguments is entirely up to it.
-
-
-
-```
-```
-
-
-
-```
-```
-
-
-
-```
-```
-
-
-
-
-
-
-
-
+How exactly a function decides to select its arguments is entirely up to it, but sometimes simply tagging it is enough.
 
 
