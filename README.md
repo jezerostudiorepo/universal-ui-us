@@ -196,4 +196,8 @@ Because now, rename-file is able to pick 2 strings, just as it needs.
 
 How exactly a function decides to select its arguments is entirely up to it, but sometimes simply tagging it is enough.
 
+It's always the same: you have a collection, you add things to it. Then at some point you decide to execute it. Here, at the REPL, it gets executed when you hit Enter or click Send.
+
+Otherwise, in a script file, anything and everything is a collection.
+
 
