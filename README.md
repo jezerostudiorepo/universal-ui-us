@@ -99,11 +99,11 @@ It's a bit like stack-based programming, but with a data-set instead of a data-s
 
 UUS comes equiped with:
 - "Literal value" functions (conceptually, "2.5" is a function that returns the float value 2.5),
-- Boolean and math functions,
-- Collection manipulation functions,
+- Boolean and math operators,
+- Collection manipulation functions (union, intersection, .),
 - ...etc.
 
-Because the body of a function is a simple collection, if you want to modify its behavior, all you have to do is add other functions to, or remove from, its body.
+The body of a function is a simple collection, so if you want to modify its behavior, all you have to do is add N other functions to, or remove N from, its body.
 
 The relationship between a collection and its members is not transitive.
 
@@ -111,7 +111,7 @@ A function is a collection of functions, which means that there's no difference 
 
 The thing is, with this paradigm, no matter how many operators you throw in a collection, the result will always be another collection, even if there's only one operator.
 
-Say, for example, that you have [ 4 5 + * ], then the result value would be [9 20] because each operator gathered operands and produced its own result.
+Say, for example, that you have [| 4 5 + * ] at once, then the result value would be [|9 20] because each operator gathered operands and produced its own result.
 
 It can be seen as a variant of the "quantum multi-state" feeling we have when looking at a bound lvar, and all its possibilities. Same vibe: it's every value, right here, all at once.
 
@@ -121,7 +121,7 @@ It can be seen as a variant of the "quantum multi-state" feeling we have when lo
 
 Stack-based languages, like Forth, Factor, or Joy, could be presented like languages where functions "take 1 old stack as input, and return 1 new stack as output".
 
-This thing on the other hand, it would be functions "take 1 old collection as input, and return 1 new collection as output".
+In this runtime, on the other hand, it would be functions "take 1 old collection as input, and return 1 new collection as output".
 
 Functions are actually stateless, which is why the only way for them to have a meaning, is to modify the environment in which they exist: the collection they become a member of when they are "called".
 
@@ -141,7 +141,7 @@ It has 2 halves:
 - left: the "meta" part of the collection,
 - right: the "data" part containing its members,
 
-Both the meta and data parts of a collections are space-separated values.
+Both the meta and data parts of a collection are space-separated values.
 
 ```
 [ some meta here | a1 a2 a3 a4 ]
@@ -199,5 +199,4 @@ How exactly a function decides to select its arguments is entirely up to it, but
 It's always the same: you have a collection, you add things to it. Then at some point you decide to execute it. Here, at the REPL, it gets executed when you hit Enter or click Send.
 
 Otherwise, in a script file, anything and everything is a collection.
-
 
