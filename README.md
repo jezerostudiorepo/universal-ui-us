@@ -77,6 +77,8 @@ The project explorer is an evolution of a treeview, from a tree to a graph.
 
 In a typical treeview, below a parent, we can represent all the children. In this explorer, you have all its children below the current node, and all its parents above it. You just click on a parent or a child to make it the new current node. Then you have the typical previous / next / home navigation buttons.
 
+It's a mirror treeview: any node can be developed or reduced. Parent nodes show their own parents (above themselves), and child nodes their own children (below themselves).
+
 ```
 list of parent nodes...
 [ Current Node ]
@@ -125,7 +127,7 @@ In this runtime, on the other hand, it would be functions "take 1 old collection
 
 Functions are actually stateless, which is why the only way for them to have a meaning, is to modify the environment in which they exist: the collection they become a member of when they are "called".
 
-**Remember:** "function" is my fancy word for "collection", which is my fancy word for "set".
+**Remember:** "function" is my fancy word for "collection", which is my fancy word for "pair of sets".
 
 
 
@@ -200,3 +202,138 @@ It's always the same: you have a collection, you add things to it. Then at some 
 
 Otherwise, in a script file, anything and everything is a collection.
 
+```
+\
+    do
+    \ define \3 value/ \slot a/ /
+    \ \b slot/ define \value 4/ /
+/
+```
+
+That would look like s-expressions, except here we don't care about the order.
+
+
+
+
+
+[do|
+
+    [|
+        [slot| a ]
+        [value| 3 ]
+        [define|]
+    ]
+
+    [|
+        [slot| b ]
+        [value| 4 ]
+        [define|]
+    ]
+
+    [|
+        ...then a bit of math
+    ]
+]
+
+
+
+
+<collection> := "[" <meta-part> "|" <data-part> "]"
+
+<meta-part> := { <member> }
+<data-part> := { <member> }
+
+<member> := <collection> | <literal-function> | <built-in-function>
+
+
+
+```md
+
+# Math library
+
+pi: 3.14
+
+factorial1: conditional-jump [cond| dup 0 > ] [then| dup 1 - factorial ] [else| 1 ]
+
+factorial2: conditional [cond| > [greater| dup ] [than| 0 ] ] [then| blah bla bl b dup 1 - factorial ] [else| 1 ]
+
+
+
+original list:
+- item 1
+- item 2
+- item 3
+
+original fieldset:
+key A = 4
+key B = 5
+key C = 6
+
+```
+
+
+
+```
+
+program        = { collection } ;
+
+collection     = "#", members, ":", members, "." ;
+members        = { member } ;
+member         = collection | number | identifier ;
+
+number         = [ "-" ], digit, { digit },
+                 [ ".", digit, { digit } ] ;
+digit          = "0" | "1" | "2" | "3" | "4"
+               | "5" | "6" | "7" | "8" | "9" ;
+
+identifier     = identifier-char, { identifier-char } ;
+identifier-char = letter | digit | "_" | "-" | "+" | "*" | "/" | ">" ;
+letter         = "A" | ... | "Z" | "a" | ... | "z" ;
+
+```
+
+
+
+Imagine that `#` means "meta" and `:` means "data".
+
+We'd still need an ending character.
+
+
+
+```
+
+#:
+    assign
+    # key: factorial.
+    # value:
+        # if: input [gt|0].
+        # then: input [*| factorial [| input [-|1] ] ].
+        # else: 1.
+    .
+.
+
+```
+
+
+
+```
+#: rename-file [new-name|"uuis.md"] [old-name|"draft.md"].
+
+[|
+    # new-name : "uuis.md".
+    # old-name mandatory : "draft.md".
+    # do : rename-file.
+]
+
+```
+
+
+**New syntax**
+
+```
+    { 2 4 6 8 + }
+
+    [| 2 4 6 8 + ]
+
+    #: 2 4 6 8 + .
+```
