@@ -1,0 +1,96 @@
+
+
+
+Source
+= SpaceSepValues
+
+
+_
+= [ \t\n]*
+
+
+SpaceSepValues
+= Element*
+
+
+Element
+= Collection
+/ String
+/ Number
+/ Identifier
+
+
+Collection
+= _ '#' _ MetaPart:SpaceSepValues _ ':' _ DataPart:SpaceSepValues _ '.' _ {
+	return {
+    	Type: "Collection",
+        MetaPart,
+        DataPart
+    };
+}
+/ _ '#' _ MetaPart:SpaceSepValues _ '{' _ DataPart:SpaceSepValues _ '}' _ {
+	return {
+    	Type: "Collection",
+        MetaPart,
+        DataPart
+    };
+}
+/ _ '[' _ MetaPart:SpaceSepValues _ '|' _ DataPart:SpaceSepValues _ ']' _ {
+	return {
+    	Type: "Collection",
+        MetaPart,
+        DataPart
+    };
+}
+/ _ '{' _ DataPart:SpaceSepValues _ '}' _ {
+	return {
+    	Type: "Collection",
+        MetaPart: [],
+        DataPart
+    };
+}
+
+
+String
+= _ '"' Value:StringContent '"' _ {
+
+	return {
+    	Type: "String",
+    	Value,
+        
+    };
+}
+
+
+StringContent
+= Characters:StringChar* { return Characters.join(''); }
+
+
+StringChar
+= [^\\"]
+/ '\\' c:. { return c; }
+
+
+Number
+= _ Negative:'-'? Integer:[0-9]+ OptionalDecimal:('.' [0-9]+)? _ {
+
+	return {
+    	Type: "Number",
+        Value: parseFloat(text())
+    }
+}
+
+
+Identifier
+= _ Quoted:"'"? Name:[^" \t\n\[\](){}:#'|.,]+ _ {
+	return {
+    	Type: "Identifier",
+        Value: Name.join('').trim(),
+        Quoted: !!Quoted
+    };
+}
+
+
+
+
+
