@@ -337,3 +337,35 @@ We'd still need an ending character.
 
     #: 2 4 6 8 + .
 ```
+
+
+
+
+```
+
+{
+    define 'factorial
+    {
+        { define 'n input }
+        { n { < 2 } }
+        {
+            if true { output 1 }
+        }
+        {
+            if false
+            { output { * n { factorial { + n -1 } } } }
+        }
+    }
+}
+
+```
+
+The quote is new, it lets the author write an "identifier" literal.
+
+The `get` is supposed to be fetching a sibling of the containing collection, in this case, the argument to `factorial`: the other thing in the same collection as factorial.
+
+The `<` operator expects a number as sibling. It takes this number to produce a variant of itself that tests this value precisely. This variant is injected in the parent container (the parent of the one where `<` is).
+
+So now we have `get` and the `< 2` function in the same collection. `< 2` reacts immediately by producing either `true` or `false`, again in the parent container (the body of factorial, this time).
+
+The execution model is to run in cycle until everything has been resolved. At first, sometimes only a few collections are ready to process, but as the cycles pass, more and more collections will be unlocked thanks to the resolved ones.
